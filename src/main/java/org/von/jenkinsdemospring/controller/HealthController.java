@@ -9,6 +9,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class HealthController {
     @GetMapping(value = "/ping")
     public ResponseEntity<String> ping() {
-        return new ResponseEntity<String>("jenkins-demo-started on port: 8081", HttpStatus.OK);
+        return new ResponseEntity<String>("jenkins-demo prod started on port: 8081", HttpStatus.OK);
+    }
+
+    @GetMapping(value = "/ping-dev")
+    public ResponseEntity<String> pingDev() {
+        return new ResponseEntity<String>("jenkins-demo dev started on port: 8081", HttpStatus.OK);
     }
 }
